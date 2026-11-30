@@ -2,9 +2,9 @@
 
 namespace App;
 
-use App\ExampleInterface;
+use App\Interfaces\ClubInterface;
 
-class Club implements ExampleInterface
+class Club implements ClubInterface
 {
     protected string $name;
     protected string $league;
