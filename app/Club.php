@@ -3,26 +3,29 @@
 namespace App;
 
 use App\Interfaces\ClubInterface;
+use App\Traits\PlayerTrait;
 
 class Club implements ClubInterface
 {
+    use PlayerTrait;
+
     protected string $name;
     protected string $league;
     protected array $players = [];
+    protected int $age;
 
-    public function example() {}
-
-    public function __construct($name, $league)
+    public function __construct(string $name, string $league)
     {
         $this->name = $name;
         $this->league = $league;
     }
 
-    public function addPlayer(string $playerName, string $playerPosition)
+    public function addPlayer(string $playerName, string $playerPosition, int $age)
     {
         $this->players = array_merge($this->players, [
             'name' => $playerName,
-            'position' => $playerPosition
+            'position' => $playerPosition,
+            'age' => $age,
         ]);
     }
 }
