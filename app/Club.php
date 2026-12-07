@@ -2,6 +2,7 @@
 
 namespace App;
 
+use App\Exception\MissingPlayerNameException;
 use App\Interfaces\ClubInterface;
 use App\Traits\PlayerTrait;
 
@@ -22,6 +23,9 @@ class Club implements ClubInterface
 
     public function addPlayer(string $playerName, string $playerPosition, int $age)
     {
+        if ($playerName == '') {
+            throw new MissingPlayerNameException();
+        }
         $this->players = array_merge($this->players, [
             'name' => $playerName,
             'position' => $playerPosition,
